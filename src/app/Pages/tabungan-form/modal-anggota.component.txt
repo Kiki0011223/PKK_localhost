@@ -1,0 +1,53 @@
+import { Component, Input } from '@angular/core';
+import { ModalController, IonItem, IonSearchbar, IonList, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent } from '@ionic/angular/standalone';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-modal-anggota',
+  template: `
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-title>Pilih Anggota</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="dismiss()">Tutup</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-searchbar [(ngModel)]="searchText" placeholder="Cari nama anggota"></ion-searchbar>
+      <ion-list>
+        <ion-item
+          *ngFor="let anggota of filteredAnggota()"
+          (click)="selectAnggota(anggota)"
+        >
+          {{ anggota.nama }}
+        </ion-item>
+      </ion-list>
+    </ion-content>
+  `,
+  standalone: true,
+  imports: [CommonModule, FormsModule, IonItem, IonList, IonSearchbar, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonContent]
+})
+export class ModalAnggotaComponent {
+  @Input() anggotaList: any[] = [];
+
+  searchText: string = '';
+
+  constructor(private modalCtrl: ModalController) {}
+
+  filteredAnggota() {
+    const keyword = this.searchText?.toLowerCase().trim();
+    return this.anggotaList.filter(a =>
+      a.nama?.toLowerCase().includes(keyword)
+    );
+  }
+
+  selectAnggota(anggota: any) {
+    this.modalCtrl.dismiss(anggota);
+  }
+
+  dismiss() {
+    this.modalCtrl.dismiss(null);
+  }
+}

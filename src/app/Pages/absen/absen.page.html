@@ -1,0 +1,76 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/rapat-detail"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Absen Kehadiran Rapat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-toast
+    style="color: white"
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    duration="2000"
+    color="success"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <div class="content" *ngIf="rapat?.absen?.length">
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px">
+      List Data Absen:
+    </ion-text>
+    <!-- search -->
+
+    <!-- data -->
+    <ion-card
+      *ngFor="let absen of rapat.absen; let i = index"
+      style="border-radius: 10px; border: 1px solid black; box-shadow: none"
+    >
+      <ion-item lines="none">
+        <ion-label>
+          <ion-text style="font-family: Poppins-Medium; font-size: 14px">
+            {{ absen.nama }}
+          </ion-text>
+        </ion-label>
+        <ion-select
+          slot="end"
+          interface="popover"
+          [(ngModel)]="rapat.absen[i].status_absen"
+          (ionChange)="updateStatus(i, $event.detail.value)"
+          [ngStyle]="{
+            'color': rapat.absen[i].status_absen === 'hadir' ? 'green' : '#DB0521',
+            'font-family': 'Poppins-Medium',
+            'font-size': '14px'
+          }"
+        >
+          <ion-select-option value="hadir">Hadir</ion-select-option>
+          <ion-select-option value="alfa">Alfa</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer
+  style="padding: 10px 20px 20px 20px; box-shadow: none; background: white"
+>
+  <ion-button
+    fill="solid"
+    style="width: 100%; --border-radius: 5px; --background: #2d2d2d"
+    (click)="simpanData()"
+  >
+    <ion-text
+      style="
+        padding: 8px;
+        font-size: 13px;
+        text-transform: none;
+        font-family: Poppins-SemiBold;
+      "
+    >
+      Simpan Data
+    </ion-text>
+  </ion-button>
+</ion-footer>

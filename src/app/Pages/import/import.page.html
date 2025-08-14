@@ -1,0 +1,50 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Import Data</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    duration="2000"
+    color="success"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <ion-text style="font-family: 'Poppins-Bold'; font-size: 14px">
+    Masukkan File Export <span style="color: red">*</span>
+  </ion-text>
+
+  <ion-button expand="block" (click)="syncData()">
+    Pilih dan Sinkronkan File JSON
+  </ion-button>
+
+  <!-- <ion-button
+    expand="block"
+    style="--border-radius: 5px; --background: #2d2d2d; margin-top: 10px"
+    (click)="syncData()"
+  >
+    <ion-text
+      style="
+        font-size: 13px;
+        font-family: 'Poppins-SemiBold';
+        text-transform: none;
+      "
+    >
+      Sinkronkan Data
+    </ion-text>
+  </ion-button> -->
+
+  <ion-text color="danger">
+    <p style="margin-top: 10px">{{ message }}</p>
+    <p style="margin-top: 10px">{{ message2 }}</p>
+    <p style="margin-top: 10px">{{ message3 }}</p>
+    <p style="margin-top: 10px">{{ message4 }}</p>
+  </ion-text>
+</ion-content>

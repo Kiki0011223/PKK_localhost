@@ -1,0 +1,25 @@
+.header-title {
+    font-size: 16px;
+    font-family: "Poppins-SemiBold";
+    color: white;
+    text-align: center;
+    margin-left: 40px;
+  }
+  
+  .content{
+    padding: 20px;
+  }
+
+
+
+  ion-modal.custom-modal {
+    --border-radius: 10px;
+    padding: 20px;
+    pointer-events: auto;
+    --height: 35%;
+    --backdrop-opacity: 0.4;
+    --backdrop-background: rgba(0, 0, 0, 0.4);
+  }
+  
+ 
+  

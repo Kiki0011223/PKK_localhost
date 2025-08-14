@@ -1,0 +1,101 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <!-- Tombol Back -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/rapat-list"></ion-back-button>
+    </ion-buttons>
+
+    <!-- Judul di Tengah -->
+    <ion-title class="header-title">Tambah Rapat Baru</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    duration="2000"
+    color="secondary"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <div class="content" style="padding: 15px">
+    <!-- Nama Rapat -->
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px"
+      >Nama Rapat <span style="color: red">*</span></ion-text
+    >
+    <ion-card
+      style="
+        margin: 5px 0px 10px 0px;
+        padding: 0px 0px 0px 10px;
+        border-radius: 5px;
+        background: #dbdbdb;
+        box-shadow: none;
+      "
+    >
+      <ion-input
+        [(ngModel)]="form.nama_rapat"
+        style="font-family: Poppins-SemiBold; color: black"
+        color="secondary"
+        placeholder="Masukkan nama"
+      ></ion-input>
+    </ion-card>
+
+    <!-- Tanggal -->
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px"
+      >Tanggal <span style="color: red">*</span></ion-text
+    >
+    <ion-card
+      (click)="openDatePicker()"
+      style="
+        margin: 5px 0px 10px 0px;
+        padding: 10px;
+        border-radius: 5px;
+        background: #dbdbdb;
+        box-shadow: none;
+      "
+    >
+      <ion-text color="secondary" style="font-family: Poppins-SemiBold">
+        {{ selectedDateText || 'Pilih tanggal' }}
+      </ion-text>
+    </ion-card>
+
+    <!-- Tombol Simpan -->
+    <ion-button
+      fill="solid"
+      style="
+        margin-top: 30px;
+        width: 100%;
+        --border-radius: 5px;
+        --background: #2d2d2d;
+      "
+      (click)="simpanData()"
+    >
+      <ion-text
+        style="
+          padding: 8px;
+          font-size: 13px;
+          text-transform: none;
+          font-family: Poppins-SemiBold;
+        "
+      >
+        Simpan Data
+      </ion-text>
+    </ion-button>
+  </div>
+
+  <!-- Modal Tanggal -->
+  <ion-modal #dateModal keepContentsMounted="true">
+    <ng-template>
+      <ion-content>
+        <ion-datetime
+          presentation="date"
+          preferWheel="false"
+          (ionChange)="confirmDate($event)"
+        ></ion-datetime>
+        <ion-button expand="block" (click)="cancelDate()">Batal</ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

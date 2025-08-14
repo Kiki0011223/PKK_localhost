@@ -1,0 +1,60 @@
+<ion-tabs (ionTabsDidChange)="onTabChange()">
+  <div class="tab">
+    <ion-tab-bar slot="bottom">
+      <!-- Tab Home -->
+      <ion-tab-button
+        tab="home"
+        [ngClass]="{ 'active-tab': activeTab === 'home' }"
+      >
+        <ion-icon
+          [src]="activeTab === 'home' ? '/assets/icon/icon_home_on.svg' : '/assets/icon/icon_home_off.svg'"
+        ></ion-icon>
+        <span>Home</span>
+      </ion-tab-button>
+
+      <!-- Tab Anggota -->
+      <ion-tab-button
+        tab="anggota"
+        [ngClass]="{ 'active-tab': activeTab === 'anggota' }"
+      >
+        <ion-icon
+          [src]="activeTab === 'anggota' ? '/assets/icon/icon_anggota_on.svg' : '/assets/icon/icon_anggota_off.svg'"
+        ></ion-icon>
+        <span>Anggota</span>
+      </ion-tab-button>
+
+      <!-- Tab Rapat -->
+      <ion-tab-button
+        tab="rapat-list"
+        [ngClass]="{ 'active-tab': activeTab === 'rapat-list' }"
+      >
+        <ion-icon
+          [src]="activeTab === 'rapat-list' ? '/assets/icon/icon_rapat_on.svg' : '/assets/icon/icon_rapat_off.svg'"
+        ></ion-icon>
+        <span>Rapat</span>
+      </ion-tab-button>
+
+      <!-- Tab Tabungan -->
+      <ion-tab-button
+        tab="tabungan"
+        [ngClass]="{ 'active-tab': activeTab === 'tabungan' }"
+      >
+        <ion-icon
+          [src]="activeTab === 'tabungan' ? '/assets/icon/icon_tabungan_on.svg' : '/assets/icon/icon_tabungan_off.svg'"
+        ></ion-icon>
+        <span>Tabungan</span>
+      </ion-tab-button>
+
+      <!-- Tab Manual book -->
+      <!-- <ion-tab-button
+        tab="manual-book"
+        [ngClass]="{ 'active-tab': activeTab === 'manual-book' }"
+      >
+        <ion-icon
+          [src]="activeTab === 'manual-book' ? '/assets/icon/icon_manual_book_on.svg' : '/assets/icon/icon_manual_book_off.svg'"
+        ></ion-icon>
+        <span>Tutorial</span>
+      </ion-tab-button> -->
+    </ion-tab-bar>
+  </div>
+</ion-tabs>

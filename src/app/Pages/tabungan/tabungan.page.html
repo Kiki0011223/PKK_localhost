@@ -1,0 +1,194 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <!-- Tombol Back -->
+    <!-- <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons> -->
+
+    <!-- Judul di Tengah -->
+    <ion-title class="header-title">TABUNGAN ANGGOTA</ion-title>
+
+    <!-- Icon Search di Kanan -->
+    <ion-buttons slot="end">
+      <ion-button id="open-modal-3">
+        <ion-icon slot="icon-only" src="assets/icon/icon_opsi.svg"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Refresher -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content refreshingSpinner="circles"></ion-refresher-content>
+  </ion-refresher>
+  <!-- Modal Pilih Anggota -->
+  <ion-modal
+    #searchModal
+    [isOpen]="showSearchModal"
+    (didDismiss)="showSearchModal = false"
+  >
+    <ng-template>
+      <ion-header [translucent]="true" style="box-shadow: none">
+        <ion-toolbar color="primary">
+          <!-- Tombol Back -->
+          <!-- <ion-buttons slot="start">
+            <ion-back-button defaultHref="/"></ion-back-button>
+          </ion-buttons> -->
+
+          <!-- Judul di Tengah -->
+          <ion-title class="header-title">SEARCH DATA</ion-title>
+
+          <!-- Icon Search di Kanan -->
+          <ion-buttons slot="end">
+            <ion-button (click)="closeAllModals()">
+              <ion-icon
+                slot="icon-only"
+                src="assets/icon/icon_cancel.svg"
+              ></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-searchbar
+          style="
+            --border-radius: 10px;
+            --box-shadow: none;
+            font-family: Poppins;
+            background: #0094e3;
+            font-size: 10px;
+          "
+          [(ngModel)]="searchText"
+          placeholder="Cari nama anggota"
+        ></ion-searchbar>
+        <ion-list>
+          <ion-item
+            style="font-family: Poppins-SemiBold"
+            *ngFor="let tabungan of filteredTabunganList()"
+            (click)="selectTabunganFromSearch(tabungan)"
+          >
+            {{ tabungan.nama }}
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- modal opsi-->
+  <ion-modal
+    #opsiModal
+    class="opsi"
+    trigger="open-modal-3"
+    [initialBreakpoint]="1"
+    [breakpoints]="[0, 1]"
+  >
+    <ng-template>
+      <div class="block">
+        <ion-grid>
+          <ion-text
+            class="block w-full text-center"
+            style="font-size: 14px; font-family: Poppins-Bold"
+          >
+            OPSI FITUR
+          </ion-text>
+          <ion-row>
+            <ion-col size="6" class="text-center">
+              <ion-card
+                (click)="openSearchModal()"
+                style="
+                  padding: 15px;
+                  background: #8f8f8f;
+                  margin: 0px 5px 10px 5px;
+                  box-shadow: none;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    color: #ffffff;
+                    font-family: Poppins-SemiBold;
+                    font-size: 14px;
+                  "
+                >
+                  <img
+                    src="assets/icon/icon_search.svg"
+                    alt="update"
+                    style="width: 22px; height: 22px"
+                  />
+                  <span>Search</span>
+                </div>
+              </ion-card>
+            </ion-col>
+
+            <ion-col size="6">
+              <ion-card
+                (click)="exportToPdf()"
+                style="
+                  padding: 15px;
+                  background: #eab308;
+                  margin: 0px 5px 10px 5px;
+                  box-shadow: none;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    color: #ffffff;
+                    font-family: Poppins-SemiBold;
+                    font-size: 14px;
+                  "
+                >
+                  <img
+                    src="assets/icon/icon_pdf.svg"
+                    alt="hapus"
+                    style="width: 25px; height: 22px"
+                  />
+                  <span>PDF</span>
+                </div>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ng-template>
+  </ion-modal>
+
+  <!-- content -->
+
+  <div class="content">
+    <ion-text class="text-1"> LIST DATA TABUNGAN</ion-text>
+    <ion-card
+      class="card-content"
+      *ngFor="let tabungan of tabunganList"
+      (click)="goToDetail(tabungan)"
+    >
+      <div class="data-content">
+        <ion-img class="icon-content" src="assets/icon/icon_uang.svg"></ion-img>
+        <ion-card class="detail-content">
+          <p class="text-2">Rp {{ tabungan.nominal | number:'1.0-0' }}</p>
+          <p class="text-3">{{ tabungan.nama }}</p>
+        </ion-card>
+      </div>
+    </ion-card>
+  </div>
+
+  <ion-fab
+    vertical="bottom"
+    horizontal="end"
+    slot="fixed"
+    style="margin-right: 10px"
+  >
+    <ion-fab-button color="primary" (click)="goToForm()">
+      <ion-icon src="assets/icon/icon_plus.svg"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

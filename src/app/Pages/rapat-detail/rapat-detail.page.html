@@ -1,0 +1,306 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <!-- Tombol Back -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/rapat-list"></ion-back-button>
+    </ion-buttons>
+
+    <!-- Judul di Tengah -->
+    <ion-title class="header-title">Detail Data</ion-title>
+
+    <!-- Icon Search di Kanan -->
+    <ion-buttons slot="end">
+      <ion-button style="margin-right: -12px" (click)="editData()">
+        <ion-icon slot="icon-only" src="assets/icon/icon_edit.svg"></ion-icon>
+      </ion-button>
+      <ion-button (click)="hapusData()">
+        <ion-icon slot="icon-only" src="assets/icon/icon_delete.svg"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content refreshingSpinner="circles"></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    color="danger"
+    duration="2000"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <!-- delete modal -->
+  <ion-modal
+    [isOpen]="showConfirmModal"
+    (didDismiss)="showConfirmModal = false"
+    class="custom-modal"
+  >
+    <ng-template>
+      <ion-content class="ion-padding modal-content">
+        <div class="modal-box">
+          <h3 style="font-size: 18px; font-weight: bold; text-align: center">
+            Konfirmasi Hapus
+          </h3>
+          <p style="text-align: center; margin: 10px 0 20px 0">
+            Apakah kamu yakin ingin menghapus data ini?
+          </p>
+
+          <div style="display: flex; justify-content: center">
+            <ion-button
+              fill="clear"
+              (click)="showConfirmModal = false"
+              color="secondary"
+              style="font-family: Poppins-SemiBold"
+            >
+              Tidak
+            </ion-button>
+            <ion-button
+              fill="clear"
+              style="font-family: Poppins-SemiBold"
+              color="danger"
+              (click)="konfirmasiHapus()"
+            >
+              Ya
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <div class="content">
+    <!-- nama -->
+    <ion-text
+      style="font-family: Poppins-Bold; font-size: 14px; text-align: center"
+    >
+      {{ getFormattedTanggal(rapat?.tanggal_rapat) }}</ion-text
+    >
+    <!-- <ion-text
+      style="
+        font-family: Poppins;
+        font-size: 12px;
+        text-align: center;
+        margin: 10px 0px 0px 0px;
+      "
+      >Acara Rapat</ion-text
+    > -->
+
+    <ion-text
+      color="primary"
+      style="font-family: Poppins-Bold; font-size: 22px; text-align: center"
+    >
+      {{ rapat?.nama_rapat }}</ion-text
+    >
+
+    <!-- aksi -->
+    <!-- <ion-button
+      (click)="goAbsen()"
+      fill="solid"
+      style="
+        margin: 0px;
+        margin-top: 20px;
+        width: 100%;
+
+        --border-radius: 5px;
+
+        --background: #2d2d2d;
+      "
+      ><ion-icon src="assets/icon/icon_absen.svg"></ion-icon
+      ><ion-text
+        style="
+          padding: 8px;
+          font-size: 13px;
+          text-transform: none;
+          font-family: Poppins-SemiBold;
+        "
+      >
+        Absen Kehadiran
+      </ion-text></ion-button
+    >
+
+    <ion-button
+      (click)="goCatatan()"
+      fill="solid"
+      style="
+        margin: 0px;
+        margin-top: 10px;
+        width: 100%;
+
+        --border-radius: 5px;
+
+        --background: #2d2d2d;
+      "
+      ><ion-icon src="assets/icon/icon_catatan.svg"></ion-icon
+      ><ion-text
+        style="
+          padding: 8px;
+          font-size: 13px;
+          text-transform: none;
+          font-family: Poppins-SemiBold;
+        "
+      >
+        Notulen Rapat
+      </ion-text></ion-button
+    > -->
+
+    <!-- data tampil -->
+
+    <ion-text
+      style="font-family: Poppins-Bold; font-size: 14px; margin-top: 20px"
+      >Ringkasan Data
+    </ion-text>
+    <ion-text
+      style="font-family: Poppins-Bold; font-size: 12px; margin-top: 10px"
+      >Data Absen :
+    </ion-text>
+    <ion-card
+      style="
+        display: flex;
+        margin: 10px 0px 0px 0px;
+        padding: 10px;
+        border: 1px solid black;
+        box-shadow: none;
+        border-radius: 10px;
+      "
+      ><ion-card
+        style="
+          width: 50%;
+          background: green;
+          color: white;
+          padding: 15px;
+          text-align: center;
+          border-radius: 10px;
+          font-family: Poppins-Bold;
+          font-size: 18px;
+          box-shadow: none;
+        "
+        >Hadir {{ totalHadir || '0' }}
+      </ion-card>
+      <ion-card
+        style="
+          width: 50%;
+          background: #db0521;
+          color: white;
+          padding: 15px;
+          text-align: center;
+          border-radius: 10px;
+          font-family: Poppins-Bold;
+          font-size: 18px;
+          box-shadow: none;
+        "
+        >Alfa {{ totalAlfa || '0' }}
+      </ion-card>
+    </ion-card>
+
+    <ion-text
+      style="font-family: Poppins-Bold; font-size: 12px; margin-top: 15px"
+      >Isi Catatan :
+    </ion-text>
+    <ion-card
+      style="
+        margin: 10px 0px 0px 0px;
+        padding: 0px 10px 0px 10px;
+        border: 1px solid black;
+        box-shadow: none;
+        border-radius: 10px;
+      "
+      ><ion-textarea
+        [(ngModel)]="catatan"
+        style="
+          font-family: Poppins-Medium;
+          font-size: 14px;
+          margin-top: -10px;
+
+          --padding: 0px;
+        "
+        [autoGrow]="true"
+      >
+      </ion-textarea
+    ></ion-card>
+
+    <!-- history -->
+    <!-- <ion-text
+      style="
+        font-family: Poppins-Bold;
+        font-size: 14px;
+        margin-top: 20px;
+        margin-bottom: 4px;
+      "
+      >History</ion-text
+    >
+    <ng-container *ngIf="history.length > 0; else noHistory">
+      <ion-card
+        *ngFor="let item of history"
+        style="margin: 0px; border-radius: 10px; box-shadow: none; padding: 5px"
+      >
+        <ion-text
+          color="primary"
+          style="font-family: Poppins-Medium; font-size: 12px"
+        >
+          ● {{ item.jenis === 'tambah' ? 'Pemasukan' : 'Pengeluaran' }}
+        </ion-text>
+        <ion-text
+          color="secondary"
+          style="font-family: Poppins-Medium; font-size: 12px"
+        >
+          - {{ item.nominal | currency:'IDR ':'symbol':'1.0-0' }}
+        </ion-text>
+        <p style="font-family: Poppins; font-size: 12px; margin: 0px">
+          {{ getFormattedTanggal(item?.tanggal) }}
+        </p>
+      </ion-card>
+    </ng-container>
+
+    <ng-template #noHistory>
+      <p
+        style="
+          text-align: center;
+          font-size: 12px;
+          color: gray;
+          margin-top: 10px;
+        "
+      >
+        Belum ada transaksi.
+      </p>
+    </ng-template> -->
+  </div>
+</ion-content>
+
+<ion-footer
+  style="padding: 10px 20px 20px 20px; box-shadow: none; background: white"
+>
+  <ion-button
+    (click)="exportToPdf()"
+    fill="solid"
+    style="
+      width: 100%;
+      --border-radius: 5px;
+      --background: #eab308;
+      --box-shadow: none;
+    "
+  >
+    <div
+      style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        color: #000000;
+        font-family: Poppins-SemiBold;
+        font-size: 14px;
+      "
+    >
+      <img
+        src="assets/icon/icon_pdf.svg"
+        alt="hapus"
+        style="width: 25px; height: 22px"
+      />
+      <span>PDF</span>
+    </div>
+  </ion-button></ion-footer
+>

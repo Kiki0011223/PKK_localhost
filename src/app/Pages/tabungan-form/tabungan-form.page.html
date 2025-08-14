@@ -1,0 +1,131 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tabungan"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="header-title">Buka Tabungan Baru</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content refreshingSpinner="circles"></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="content" style="padding: 16px">
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px">
+      Nama <span style="color: red">*</span>
+    </ion-text>
+    <ion-card
+      style="
+        margin: 5px 0 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+        background: #dbdbdb;
+        box-shadow: none;
+      "
+    >
+      <ion-text
+        [color]="isEdit ? 'primary' : 'secondary'"
+        [style.cursor]="isEdit ? 'default' : 'pointer'"
+        style="font-family: Poppins-SemiBold"
+        (click)="!isEdit && openModal()"
+      >
+        {{ selectedAnggota?.nama || 'Pilih Anggota' }}
+      </ion-text>
+    </ion-card>
+
+    <!-- <ion-text style="font-family: Poppins-Bold; font-size: 14px"
+      >Nominal</ion-text
+    >
+    <ion-input
+      type="number"
+      [(ngModel)]="form.nominal"
+      placeholder="Masukkan nominal"
+      style="
+        font-family: Poppins-SemiBold;
+        font-size: 14px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        background: #dbdbdb;
+        border-radius: 5px;
+        --padding-start: 10px; /* padding kiri */
+      "
+    ></ion-input> -->
+
+    <ion-button
+      expand="block"
+      style="--background: #2d2d2d; --border-radius: 5px; margin-top: 30px"
+      (click)="simpanData()"
+    >
+      <ion-text
+        style="
+          padding: 8px;
+          font-size: 13px;
+          text-transform: none;
+          font-family: Poppins-SemiBold;
+        "
+      >
+        Simpan Data
+      </ion-text>
+    </ion-button>
+  </div>
+
+  <!-- Modal Pilih Anggota -->
+  <ion-modal [isOpen]="showModal" (didDismiss)="showModal = false">
+    <ng-template>
+      <ion-header [translucent]="true" style="box-shadow: none">
+        <ion-toolbar color="primary">
+          <!-- Tombol Back -->
+          <!-- <ion-buttons slot="start">
+            <ion-back-button defaultHref="/"></ion-back-button>
+          </ion-buttons> -->
+
+          <!-- Judul di Tengah -->
+          <ion-title class="header-modal">SEARCH DATA</ion-title>
+
+          <!-- Icon Search di Kanan -->
+          <ion-buttons slot="end">
+            <ion-button (click)="showModal = false">
+              <ion-icon
+                slot="icon-only"
+                src="assets/icon/icon_cancel.svg"
+              ></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-searchbar
+          style="
+            --border-radius: 10px;
+            --box-shadow: none;
+            font-family: Poppins;
+            background: #0094e3;
+            font-size: 10px;
+          "
+          [(ngModel)]="searchText"
+          placeholder="Cari nama anggota"
+        ></ion-searchbar>
+        <ion-list>
+          <ion-item
+            *ngFor="let anggota of filteredAnggota()"
+            (click)="selectAnggota(anggota)"
+          >
+            {{ anggota.nama }}
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Toast -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [color]="toastColor"
+    duration="2000"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+</ion-content>

@@ -1,0 +1,111 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <!-- Tombol Back -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/anggota"></ion-back-button>
+    </ion-buttons>
+
+    <!-- Judul di Tengah -->
+    <ion-title class="header-title">Detail Data</ion-title>
+
+    <!-- Icon Search di Kanan -->
+    <ion-buttons slot="end">
+      <ion-button style="margin-right: -12px" (click)="editData()">
+        <ion-icon slot="icon-only" src="assets/icon/icon_edit.svg"></ion-icon>
+      </ion-button>
+      <ion-button (click)="hapusData()">
+        <ion-icon slot="icon-only" src="assets/icon/icon_delete.svg"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content refreshingSpinner="circles"></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    color="danger"
+    duration="2000"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <!-- delete modal -->
+  <ion-modal
+    [isOpen]="showConfirmModal"
+    (didDismiss)="showConfirmModal = false"
+    class="custom-modal"
+  >
+    <ng-template>
+      <ion-content class="ion-padding modal-content">
+        <div class="modal-box">
+          <h3 style="font-size: 18px; font-weight: bold; text-align: center">
+            Konfirmasi Hapus
+          </h3>
+          <p style="text-align: center; margin: 10px 0 20px 0">
+            Apakah kamu yakin ingin menghapus data ini?
+          </p>
+
+          <div style="display: flex; justify-content: center">
+            <ion-button
+              fill="clear"
+              (click)="showConfirmModal = false"
+              color="secondary"
+              style="font-family: Poppins-SemiBold"
+            >
+              Tidak
+            </ion-button>
+            <ion-button
+              fill="clear"
+              style="font-family: Poppins-SemiBold"
+              color="danger"
+              (click)="konfirmasiHapus()"
+            >
+              Ya
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <div class="content">
+    <!-- nama -->
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px">Nama</ion-text>
+    <ion-card
+      style="
+        margin: 5px 0px 10px 0px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid black;
+        box-shadow: none;
+      "
+    >
+      <ion-text color="secondary" style="font-family: Poppins-SemiBold">
+        {{ anggota?.nama }}
+      </ion-text>
+    </ion-card>
+
+    <!-- alamat -->
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px"
+      >Alamat</ion-text
+    >
+    <ion-card
+      style="
+        margin: 5px 0px 0px 0px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid black;
+        box-shadow: none;
+      "
+    >
+      <ion-text color="secondary" style="font-family: Poppins-SemiBold">
+        {{ anggota?.alamat || 'Belum Memasukan Alamat' }}
+      </ion-text>
+    </ion-card>
+  </div>
+</ion-content>

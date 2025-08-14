@@ -1,0 +1,67 @@
+<ion-header [translucent]="true" style="box-shadow: none">
+  <ion-toolbar color="primary">
+    <!-- Tombol Back -->
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/rapat-detail"></ion-back-button>
+    </ion-buttons>
+
+    <!-- Judul di Tengah -->
+    <ion-title class="header-title">Notulen Rapat</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-toast
+    style="color: white"
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    duration="2000"
+    color="success"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <div class="content">
+    <!-- nama -->
+    <ion-text style="font-family: Poppins-Bold; font-size: 14px"
+      >Catatan :</ion-text
+    >
+    <ion-card
+      style="
+        margin: 5px 0px 10px 0px;
+        padding: 0px 0px 0px 10px;
+        border-radius: 5px;
+        background: #dbdbdb;
+        box-shadow: none;
+      "
+    >
+      <ion-textarea
+        placeholder="Masukan Catatan Rapat Anda"
+        [(ngModel)]="catatan"
+        [autoGrow]="true"
+        style="font-family: Poppins-SemiBold; color: black; font-size: 12px"
+        color="secondary"
+      ></ion-textarea>
+    </ion-card>
+  </div>
+</ion-content>
+<ion-footer
+  style="padding: 10px 20px 20px 20px; box-shadow: none; background: white"
+>
+  <ion-button
+    fill="solid"
+    style="width: 100%; --border-radius: 5px; --background: #2d2d2d"
+    (click)="simpanData()"
+  >
+    <ion-text
+      style="
+        padding: 8px;
+        font-size: 13px;
+        text-transform: none;
+        font-family: Poppins-SemiBold;
+      "
+    >
+      Simpan Data
+    </ion-text>
+  </ion-button></ion-footer
+>

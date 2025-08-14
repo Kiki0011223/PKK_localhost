@@ -1,0 +1,193 @@
+<ion-header [translucent]="true">
+  <ion-item lines="none" color="primary">
+    <ion-text class="tanggal">Senin, 23 Juni 2025</ion-text>
+    <img style="width: 55px" slot="end" src="assets/icon/logo_all.png" />
+  </ion-item>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    duration="2000"
+    color="secondary"
+    position="top"
+    (didDismiss)="showToast = false"
+  ></ion-toast>
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content refreshingSpinner="circles"></ion-refresher-content>
+  </ion-refresher>
+  <!-- modal -->
+  <!-- <ion-modal
+    trigger="open-modal"
+    [initialBreakpoint]="1"
+    [breakpoints]="[0, 1]"
+  >
+    <ng-template>
+      <div class="block">
+        <ion-grid>
+          <ion-text
+            class="block w-full text-center"
+            style="font-size: 14px; font-family: Poppins-Bold"
+          >
+            OPSI FITUR
+          </ion-text>
+          <ion-row>
+            <ion-col size="6" class="text-center">
+              <ion-card
+                (click)="goToImportPage()"
+                style="
+                  padding: 15px;
+                  background: #8f8f8f;
+                  margin: 0px 5px 10px 5px;
+                  box-shadow: none;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    color: #ffffff;
+                    font-family: Poppins-SemiBold;
+                    font-size: 14px;
+                  "
+                >
+                  <img
+                    src="assets/icon/icon_import.svg"
+                    alt="update"
+                    style="width: 22px; height: 22px"
+                  />
+                  <span>Import</span>
+                </div>
+              </ion-card>
+            </ion-col>
+
+            <ion-col size="6">
+              <ion-card
+                (click)="exportData()"
+                style="
+                  padding: 15px;
+                  background: #eab308;
+                  margin: 0px 5px 10px 5px;
+                  box-shadow: none;
+                  border-radius: 10px;
+                "
+              >
+                <div
+                  style="
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    gap: 8px;
+                    color: #ffffff;
+                    font-family: Poppins-SemiBold;
+                    font-size: 14px;
+                  "
+                >
+                  <img
+                    src="assets/icon/icon_export.svg"
+                    alt="hapus"
+                    style="width: 25px; height: 22px"
+                  />
+                  <span>Export</span>
+                </div>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </div>
+    </ng-template>
+  </ion-modal> -->
+  <!-- content -->
+
+  <ion-card class="card-header" color="primary">
+    <ion-card-header>
+      <ion-text class="text-1">Pembedayaan Kesejahteraan Keluarga</ion-text>
+      <ion-text class="text-2">DESA NYATNYONO</ion-text>
+    </ion-card-header>
+  </ion-card>
+  <div class="content">
+    <ion-text class="text-3">Ringkasan Data Terbaru</ion-text>
+
+    <!-- Perkumpulan terakhir -->
+    <ion-card class="card-content" (click)="goToRapatDetail()" color="warning">
+      <ion-card-content>
+        <div class="custom-row">
+          <ion-img
+            class="icon-content"
+            src="assets/icon/icon_tanggal.svg"
+          ></ion-img>
+          <ion-text class="text-3">Perkumpulan Terakhir</ion-text>
+        </div>
+        <p class="data-content-1">
+          {{ perkumpulanTerakhir?.nama_rapat || '-' }}
+        </p>
+        <p>
+          {{ getFormattedTanggal(perkumpulanTerakhir?.tanggal_rapat || '-') }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- jumlah anggota -->
+    <ion-card class="card-content" color="medium">
+      <ion-card-content>
+        <div class="custom-row">
+          <ion-img
+            class="icon-content"
+            src="assets/icon/icon_anggota.svg"
+          ></ion-img>
+          <ion-text class="text-3">Anggota PKK</ion-text>
+        </div>
+        <p class="data-content">{{ totalAnggota }}</p>
+        <p>Total Anggota</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- jumlah tabungan-->
+    <ion-card class="card-content" color="medium">
+      <ion-card-content>
+        <div class="custom-row">
+          <ion-img
+            class="icon-content"
+            src="assets/icon/icon_tabungan.svg"
+          ></ion-img>
+          <ion-text class="text-3">Tabungan PKK</ion-text>
+        </div>
+        <p class="data-content">
+          {{ totalTabungan | currency:'IDR ':'symbol':'1.0-0' }}
+        </p>
+        <p>Total Tabungan</p>
+      </ion-card-content>
+    </ion-card>
+
+    <p class="text-3" style="margin-top: 20px">Aksi Cepat</p>
+
+    <!-- Rapat -->
+    <ion-card
+      (click)="newRapat()"
+      class="card-content"
+      style="display: flex; flex-direction: column; align-items: center"
+      color="secondary"
+    >
+      <ion-card-content>
+        <ion-text class="text-4">Mulai Rapat Baru</ion-text>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Absen -->
+    <ion-card
+      (click)="absenCatatan()"
+      class="card-content"
+      style="display: flex; flex-direction: column; align-items: center"
+      color="secondary"
+    >
+      <ion-card-content>
+        <ion-text class="text-4">Absen dan Notulen </ion-text>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
